@@ -1,6 +1,6 @@
-# ghlearning-gmail-smtp-sample
+# sample-gmail-smtp
 
-[![.NET](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-gmail-smtp-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample)
+[![.NET](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-gmail-smtp) [![codecov](https://codecov.io/gh/gordon-hung/sample-gmail-smtp/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-gmail-smtp)
 
 [English](README.md) | **繁體中文**
 
@@ -23,17 +23,17 @@
 ## 🏗️ 架構
 
 ```
-GHLearning.GmailSmtpSample/
+SampleGmailSmtp/
 ├── src/
-│   ├── GHLearning.GmailSmtpSample.Domain/          # 值物件與領域例外（零外部相依）
-│   ├── GHLearning.GmailSmtpSample.Application/     # Use Case：命令 / 處理器 / 抽象介面
-│   ├── GHLearning.GmailSmtpSample.Infrastructure/  # SMTP 實作（MailKit / MimeKit）
-│   └── GHLearning.GmailSmtpSample.WebApi/          # Minimal API 進入點、端點、合約
+│   ├── SampleGmailSmtp.Domain/          # 值物件與領域例外（零外部相依）
+│   ├── SampleGmailSmtp.Application/     # Use Case：命令 / 處理器 / 抽象介面
+│   ├── SampleGmailSmtp.Infrastructure/  # SMTP 實作（MailKit / MimeKit）
+│   └── SampleGmailSmtp.WebApi/          # Minimal API 進入點、端點、合約
 └── tests/
-    ├── GHLearning.GmailSmtpSample.Domain.Tests/
-    ├── GHLearning.GmailSmtpSample.Application.Tests/
-    ├── GHLearning.GmailSmtpSample.Infrastructure.Tests/
-    └── GHLearning.GmailSmtpSample.WebApi.Tests/    # 整合測試（WebApplicationFactory<Program>）
+    ├── SampleGmailSmtp.Domain.Tests/
+    ├── SampleGmailSmtp.Application.Tests/
+    ├── SampleGmailSmtp.Infrastructure.Tests/
+    └── SampleGmailSmtp.WebApi.Tests/    # 整合測試（WebApplicationFactory<Program>）
 ```
 
 | 層 | 職責 | 關鍵型別 |
@@ -57,7 +57,7 @@ GHLearning.GmailSmtpSample/
 
 ### 設定憑證
 
-編輯 `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json` 的 `Smtp` 區段：
+編輯 `src/SampleGmailSmtp.WebApi/appsettings.json` 的 `Smtp` 區段：
 
 ```json
 {
@@ -95,7 +95,7 @@ GHLearning.GmailSmtpSample/
 dotnet build
 
 # 啟動 API（含 Swagger UI）
-dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
+dotnet run --project src/SampleGmailSmtp.WebApi
 ```
 
 啟動後，於開發環境開啟 Swagger UI：`http://localhost:<port>/swagger`
@@ -113,7 +113,7 @@ dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
 ```json
 {
   "to": "recipient@example.com",
-  "subject": "Hello from GHLearning.GmailSmtpSample",
+  "subject": "Hello from SampleGmailSmtp",
   "body": "This is a plain text email."
 }
 ```
@@ -161,10 +161,10 @@ curl -X POST http://localhost:<port>/api/emails \
 dotnet test
 
 # 僅執行特定層
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.WebApi.Tests
+dotnet test tests/SampleGmailSmtp.Domain.Tests
+dotnet test tests/SampleGmailSmtp.Application.Tests
+dotnet test tests/SampleGmailSmtp.Infrastructure.Tests
+dotnet test tests/SampleGmailSmtp.WebApi.Tests
 ```
 
 | 套件 | 用途 |

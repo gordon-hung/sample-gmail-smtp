@@ -1,6 +1,6 @@
-# ghlearning-gmail-smtp-sample
+# sample-gmail-smtp
 
-[![.NET](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-gmail-smtp-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-gmail-smtp-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-gmail-smtp-sample)
+[![.NET](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-gmail-smtp) [![codecov](https://codecov.io/gh/gordon-hung/sample-gmail-smtp/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-gmail-smtp)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -23,17 +23,17 @@ It sends plain-text email through Google Gmail SMTP, and its only public endpoin
 ## 🏗️ Architecture
 
 ```
-GHLearning.GmailSmtpSample/
+SampleGmailSmtp/
 ├── src/
-│   ├── GHLearning.GmailSmtpSample.Domain/          # Value objects and domain exceptions (no external dependencies)
-│   ├── GHLearning.GmailSmtpSample.Application/     # Use case: command / handler / abstractions
-│   ├── GHLearning.GmailSmtpSample.Infrastructure/  # SMTP implementation (MailKit / MimeKit)
-│   └── GHLearning.GmailSmtpSample.WebApi/          # Minimal API entry point, endpoints, contracts
+│   ├── SampleGmailSmtp.Domain/          # Value objects and domain exceptions (no external dependencies)
+│   ├── SampleGmailSmtp.Application/     # Use case: command / handler / abstractions
+│   ├── SampleGmailSmtp.Infrastructure/  # SMTP implementation (MailKit / MimeKit)
+│   └── SampleGmailSmtp.WebApi/          # Minimal API entry point, endpoints, contracts
 └── tests/
-    ├── GHLearning.GmailSmtpSample.Domain.Tests/
-    ├── GHLearning.GmailSmtpSample.Application.Tests/
-    ├── GHLearning.GmailSmtpSample.Infrastructure.Tests/
-    └── GHLearning.GmailSmtpSample.WebApi.Tests/    # Integration tests (WebApplicationFactory<Program>)
+    ├── SampleGmailSmtp.Domain.Tests/
+    ├── SampleGmailSmtp.Application.Tests/
+    ├── SampleGmailSmtp.Infrastructure.Tests/
+    └── SampleGmailSmtp.WebApi.Tests/    # Integration tests (WebApplicationFactory<Program>)
 ```
 
 | Layer | Responsibility | Key types |
@@ -57,7 +57,7 @@ GHLearning.GmailSmtpSample/
 
 ### Configure credentials
 
-Edit the `Smtp` section of `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json`:
+Edit the `Smtp` section of `src/SampleGmailSmtp.WebApi/appsettings.json`:
 
 ```json
 {
@@ -95,7 +95,7 @@ Edit the `Smtp` section of `src/GHLearning.GmailSmtpSample.WebApi/appsettings.js
 dotnet build
 
 # Start the API (with Swagger UI)
-dotnet run --project src/GHLearning.GmailSmtpSample.WebApi
+dotnet run --project src/SampleGmailSmtp.WebApi
 ```
 
 Then open Swagger UI in the Development environment: `http://localhost:<port>/swagger`
@@ -113,7 +113,7 @@ Sends one plain-text email.
 ```json
 {
   "to": "recipient@example.com",
-  "subject": "Hello from GHLearning.GmailSmtpSample",
+  "subject": "Hello from SampleGmailSmtp",
   "body": "This is a plain text email."
 }
 ```
@@ -161,10 +161,10 @@ All validation exceptions derive from `EmailValidationException`, which the endp
 dotnet test
 
 # Run a single layer
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests
-dotnet test tests/GHLearning.GmailSmtpSample.WebApi.Tests
+dotnet test tests/SampleGmailSmtp.Domain.Tests
+dotnet test tests/SampleGmailSmtp.Application.Tests
+dotnet test tests/SampleGmailSmtp.Infrastructure.Tests
+dotnet test tests/SampleGmailSmtp.WebApi.Tests
 ```
 
 | Package | Purpose |

@@ -19,12 +19,12 @@
 ## File Structure
 
 ```
-GHLearning-GHLearning.GmailSmtpSampleGoogle/
-├── GHLearning.GmailSmtpSample.sln
+GHLearning-SampleGmailSmtpGoogle/
+├── SampleGmailSmtp.sln
 ├── .gitignore
 ├── src/
-│   ├── GHLearning.GmailSmtpSample.Domain/
-│   │   ├── GHLearning.GmailSmtpSample.Domain.csproj
+│   ├── SampleGmailSmtp.Domain/
+│   │   ├── SampleGmailSmtp.Domain.csproj
 │   │   └── EmailMessages/
 │   │       ├── EmailAddress.cs
 │   │       ├── EmailSubject.cs
@@ -34,22 +34,22 @@ GHLearning-GHLearning.GmailSmtpSampleGoogle/
 │   │           ├── InvalidEmailAddressException.cs
 │   │           ├── InvalidEmailSubjectException.cs
 │   │           └── InvalidEmailBodyException.cs
-│   ├── GHLearning.GmailSmtpSample.Application/
-│   │   ├── GHLearning.GmailSmtpSample.Application.csproj
+│   ├── SampleGmailSmtp.Application/
+│   │   ├── SampleGmailSmtp.Application.csproj
 │   │   ├── Abstractions/
 │   │   │   └── IEmailSender.cs
 │   │   ├── SendEmail/
 │   │   │   ├── SendEmailCommand.cs
 │   │   │   └── SendEmailCommandHandler.cs
 │   │   └── DependencyInjection.cs
-│   ├── GHLearning.GmailSmtpSample.Infrastructure/
-│   │   ├── GHLearning.GmailSmtpSample.Infrastructure.csproj
+│   ├── SampleGmailSmtp.Infrastructure/
+│   │   ├── SampleGmailSmtp.Infrastructure.csproj
 │   │   ├── Email/
 │   │   │   ├── SmtpOptions.cs
 │   │   │   └── GoogleSmtpEmailSender.cs
 │   │   └── DependencyInjection.cs
-│   └── GHLearning.GmailSmtpSample.WebApi/
-│       ├── GHLearning.GmailSmtpSample.WebApi.csproj
+│   └── SampleGmailSmtp.WebApi/
+│       ├── SampleGmailSmtp.WebApi.csproj
 │       ├── Program.cs
 │       ├── appsettings.json
 │       ├── appsettings.Development.json
@@ -59,19 +59,19 @@ GHLearning-GHLearning.GmailSmtpSampleGoogle/
 │       └── Endpoints/
 │           └── EmailEndpoints.cs
 ├── tests/
-│   ├── GHLearning.GmailSmtpSample.Domain.Tests/
-│   │   ├── GHLearning.GmailSmtpSample.Domain.Tests.csproj
+│   ├── SampleGmailSmtp.Domain.Tests/
+│   │   ├── SampleGmailSmtp.Domain.Tests.csproj
 │   │   └── EmailMessages/
 │   │       ├── EmailAddressTests.cs
 │   │       ├── EmailSubjectTests.cs
 │   │       ├── EmailBodyTests.cs
 │   │       └── EmailMessageTests.cs
-│   ├── GHLearning.GmailSmtpSample.Application.Tests/
-│   │   ├── GHLearning.GmailSmtpSample.Application.Tests.csproj
+│   ├── SampleGmailSmtp.Application.Tests/
+│   │   ├── SampleGmailSmtp.Application.Tests.csproj
 │   │   └── SendEmail/
 │   │       └── SendEmailCommandHandlerTests.cs
-│   └── GHLearning.GmailSmtpSample.Infrastructure.Tests/
-│       ├── GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj
+│   └── SampleGmailSmtp.Infrastructure.Tests/
+│       ├── SampleGmailSmtp.Infrastructure.Tests.csproj
 │       └── Email/
 │           └── GoogleSmtpEmailSenderTests.cs
 └── docs/superpowers/plans/2026-05-29-google-smtp-email-api.md
@@ -82,19 +82,19 @@ GHLearning-GHLearning.GmailSmtpSampleGoogle/
 ## Task 1: 建立 Solution、Git Repo 與專案骨架
 
 **Files:**
-- Create: `GHLearning.GmailSmtpSample.sln`
+- Create: `SampleGmailSmtp.sln`
 - Create: `.gitignore`
-- Create: `src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj`
-- Create: `src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj`
-- Create: `src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj`
-- Create: `src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj`
-- Create: `tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj`
-- Create: `tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj`
-- Create: `tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj`
+- Create: `src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj`
+- Create: `src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj`
+- Create: `src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj`
+- Create: `src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj`
+- Create: `tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj`
+- Create: `tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj`
+- Create: `tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj`
 
 - [ ] **Step 1: 初始化 git repo 並建立 feature 分支**
 
-PowerShell 工作目錄為 `C:\Users\gordon.hung_smartdai\Desktop\GHLearning-GHLearning.GmailSmtpSampleGoogle`。
+PowerShell 工作目錄為 `C:\Users\gordon.hung_smartdai\Desktop\GHLearning-SampleGmailSmtpGoogle`。
 
 ```powershell
 git init
@@ -129,30 +129,30 @@ appsettings.*.json
 - [ ] **Step 3: 建立 Solution 與專案骨架**
 
 ```powershell
-dotnet new sln -n GHLearning.GmailSmtpSample
-dotnet new classlib -n GHLearning.GmailSmtpSample.Domain -o src/GHLearning.GmailSmtpSample.Domain -f net10.0
-dotnet new classlib -n GHLearning.GmailSmtpSample.Application -o src/GHLearning.GmailSmtpSample.Application -f net10.0
-dotnet new classlib -n GHLearning.GmailSmtpSample.Infrastructure -o src/GHLearning.GmailSmtpSample.Infrastructure -f net10.0
-dotnet new web -n GHLearning.GmailSmtpSample.WebApi -o src/GHLearning.GmailSmtpSample.WebApi -f net10.0
-dotnet new classlib -n GHLearning.GmailSmtpSample.Domain.Tests -o tests/GHLearning.GmailSmtpSample.Domain.Tests -f net10.0
-dotnet new classlib -n GHLearning.GmailSmtpSample.Application.Tests -o tests/GHLearning.GmailSmtpSample.Application.Tests -f net10.0
-dotnet new classlib -n GHLearning.GmailSmtpSample.Infrastructure.Tests -o tests/GHLearning.GmailSmtpSample.Infrastructure.Tests -f net10.0
+dotnet new sln -n SampleGmailSmtp
+dotnet new classlib -n SampleGmailSmtp.Domain -o src/SampleGmailSmtp.Domain -f net10.0
+dotnet new classlib -n SampleGmailSmtp.Application -o src/SampleGmailSmtp.Application -f net10.0
+dotnet new classlib -n SampleGmailSmtp.Infrastructure -o src/SampleGmailSmtp.Infrastructure -f net10.0
+dotnet new web -n SampleGmailSmtp.WebApi -o src/SampleGmailSmtp.WebApi -f net10.0
+dotnet new classlib -n SampleGmailSmtp.Domain.Tests -o tests/SampleGmailSmtp.Domain.Tests -f net10.0
+dotnet new classlib -n SampleGmailSmtp.Application.Tests -o tests/SampleGmailSmtp.Application.Tests -f net10.0
+dotnet new classlib -n SampleGmailSmtp.Infrastructure.Tests -o tests/SampleGmailSmtp.Infrastructure.Tests -f net10.0
 
-Remove-Item src/GHLearning.GmailSmtpSample.Domain/Class1.cs
-Remove-Item src/GHLearning.GmailSmtpSample.Application/Class1.cs
-Remove-Item src/GHLearning.GmailSmtpSample.Infrastructure/Class1.cs
-Remove-Item tests/GHLearning.GmailSmtpSample.Domain.Tests/Class1.cs
-Remove-Item tests/GHLearning.GmailSmtpSample.Application.Tests/Class1.cs
-Remove-Item tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/Class1.cs
+Remove-Item src/SampleGmailSmtp.Domain/Class1.cs
+Remove-Item src/SampleGmailSmtp.Application/Class1.cs
+Remove-Item src/SampleGmailSmtp.Infrastructure/Class1.cs
+Remove-Item tests/SampleGmailSmtp.Domain.Tests/Class1.cs
+Remove-Item tests/SampleGmailSmtp.Application.Tests/Class1.cs
+Remove-Item tests/SampleGmailSmtp.Infrastructure.Tests/Class1.cs
 
 dotnet sln add `
-  src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj `
-  src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj `
-  src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj `
-  src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj `
-  tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj `
-  tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj `
-  tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj
+  src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj `
+  src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj `
+  src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj `
+  src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj `
+  tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj `
+  tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj `
+  tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj
 ```
 
 Expected：產出 7 個 csproj 並加入 sln。
@@ -160,14 +160,14 @@ Expected：產出 7 個 csproj 並加入 sln。
 - [ ] **Step 4: 設定專案參考（依 Clean Architecture 內外向）**
 
 ```powershell
-dotnet add src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj reference src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj
-dotnet add src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj reference src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj
-dotnet add src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj reference src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj
-dotnet add src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj reference src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj
+dotnet add src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj reference src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj
+dotnet add src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj reference src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj
+dotnet add src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj reference src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj
+dotnet add src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj reference src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj
 
-dotnet add tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj reference src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj
-dotnet add tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj reference src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj
-dotnet add tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj reference src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj
+dotnet add tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj reference src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj
+dotnet add tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj reference src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj
+dotnet add tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj reference src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj
 ```
 
 Expected：依賴方向僅向內（WebApi → Infrastructure/Application → Domain）。
@@ -176,9 +176,9 @@ Expected：依賴方向僅向內（WebApi → Infrastructure/Application → Dom
 
 ```powershell
 foreach ($p in @(
-  "tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj",
-  "tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj",
-  "tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj"
+  "tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj",
+  "tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj",
+  "tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj"
 )) {
   dotnet add $p package xunit.v3 --version 3.2.2
   dotnet add $p package xunit.runner.visualstudio --version 3.1.5
@@ -189,7 +189,7 @@ foreach ($p in @(
 
 並在每個測試 csproj 內手動補上 `<IsPackable>false</IsPackable>` 與 `<IsTestProject>true</IsTestProject>`（dotnet 不會自動加，xunit.runner.visualstudio 需要）：
 
-Modify `tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj`（其他兩個測試 csproj 同樣處理）— 在 `<PropertyGroup>` 內加入：
+Modify `tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj`（其他兩個測試 csproj 同樣處理）— 在 `<PropertyGroup>` 內加入：
 
 ```xml
 <TargetFramework>net10.0</TargetFramework>
@@ -202,7 +202,7 @@ Modify `tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample
 
 - [ ] **Step 6: 為 src/* 啟用 Nullable 與 ImplicitUsings**
 
-Modify `src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.csproj`、`src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj`、`src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj`、`src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj` 的 `<PropertyGroup>`，確保包含：
+Modify `src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj`、`src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj`、`src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj`、`src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj` 的 `<PropertyGroup>`，確保包含：
 
 ```xml
 <TargetFramework>net10.0</TargetFramework>
@@ -215,7 +215,7 @@ Modify `src/GHLearning.GmailSmtpSample.Domain/GHLearning.GmailSmtpSample.Domain.
 - [ ] **Step 7: 驗證整個 solution 可 build**
 
 ```powershell
-dotnet build GHLearning.GmailSmtpSample.sln
+dotnet build SampleGmailSmtp.sln
 ```
 
 Expected：`Build succeeded`，0 errors、0 warnings。
@@ -223,8 +223,8 @@ Expected：`Build succeeded`，0 errors、0 warnings。
 - [ ] **Step 8: Commit 骨架**
 
 ```powershell
-git add .gitignore GHLearning.GmailSmtpSample.sln src tests docs
-git commit -m "🤖 chore(scaffold): 建立 GHLearning.GmailSmtpSample solution 與 DDD 四層骨架"
+git add .gitignore SampleGmailSmtp.sln src tests docs
+git commit -m "🤖 chore(scaffold): 建立 SampleGmailSmtp solution 與 DDD 四層骨架"
 ```
 
 ---
@@ -232,20 +232,20 @@ git commit -m "🤖 chore(scaffold): 建立 GHLearning.GmailSmtpSample solution 
 ## Task 2: Domain — `EmailAddress` Value Object（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailAddressException.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailAddress.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailAddressTests.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailAddressException.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/EmailAddress.cs`
+- Test: `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailAddressTests.cs`
 
 - [ ] **Step 1: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailAddressTests.cs`:
+Create `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailAddressTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Domain.Tests.EmailMessages;
+namespace SampleGmailSmtp.Domain.Tests.EmailMessages;
 
 public class EmailAddressTests
 {
@@ -294,17 +294,17 @@ public class EmailAddressTests
 - [ ] **Step 2: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：FAIL — 找不到 `EmailAddress`/`InvalidEmailAddressException`（編譯錯）。
 
 - [ ] **Step 3: 寫 minimal 實作（exception）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailAddressException.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailAddressException.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+namespace SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
 public sealed class InvalidEmailAddressException : Exception
 {
@@ -314,13 +314,13 @@ public sealed class InvalidEmailAddressException : Exception
 
 - [ ] **Step 4: 寫 minimal 實作（EmailAddress）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailAddress.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/EmailAddress.cs`:
 
 ```csharp
 using System.Net.Mail;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages;
+namespace SampleGmailSmtp.Domain.EmailMessages;
 
 public sealed record EmailAddress
 {
@@ -352,7 +352,7 @@ public sealed record EmailAddress
 - [ ] **Step 5: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：PASS（5 tests passed）。
@@ -360,7 +360,7 @@ Expected：PASS（5 tests passed）。
 - [ ] **Step 6: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Domain tests/GHLearning.GmailSmtpSample.Domain.Tests
+git add src/SampleGmailSmtp.Domain tests/SampleGmailSmtp.Domain.Tests
 git commit -m "🤖 feat(domain): 加入 EmailAddress Value Object 與驗證"
 ```
 
@@ -369,20 +369,20 @@ git commit -m "🤖 feat(domain): 加入 EmailAddress Value Object 與驗證"
 ## Task 3: Domain — `EmailSubject` Value Object（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailSubjectException.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailSubject.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailSubjectTests.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailSubjectException.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/EmailSubject.cs`
+- Test: `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailSubjectTests.cs`
 
 - [ ] **Step 1: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailSubjectTests.cs`:
+Create `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailSubjectTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Domain.Tests.EmailMessages;
+namespace SampleGmailSmtp.Domain.Tests.EmailMessages;
 
 public class EmailSubjectTests
 {
@@ -427,17 +427,17 @@ public class EmailSubjectTests
 - [ ] **Step 2: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：FAIL（`EmailSubject` 不存在）。
 
 - [ ] **Step 3: 寫 minimal 實作（exception）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailSubjectException.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailSubjectException.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+namespace SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
 public sealed class InvalidEmailSubjectException : Exception
 {
@@ -447,12 +447,12 @@ public sealed class InvalidEmailSubjectException : Exception
 
 - [ ] **Step 4: 寫 minimal 實作（EmailSubject）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailSubject.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/EmailSubject.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages;
+namespace SampleGmailSmtp.Domain.EmailMessages;
 
 public sealed record EmailSubject
 {
@@ -479,7 +479,7 @@ public sealed record EmailSubject
 - [ ] **Step 5: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：PASS（先前 5 + 新 5 = 10 tests passed）。
@@ -487,7 +487,7 @@ Expected：PASS（先前 5 + 新 5 = 10 tests passed）。
 - [ ] **Step 6: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Domain tests/GHLearning.GmailSmtpSample.Domain.Tests
+git add src/SampleGmailSmtp.Domain tests/SampleGmailSmtp.Domain.Tests
 git commit -m "🤖 feat(domain): 加入 EmailSubject Value Object 與長度上限"
 ```
 
@@ -496,20 +496,20 @@ git commit -m "🤖 feat(domain): 加入 EmailSubject Value Object 與長度上�
 ## Task 4: Domain — `EmailBody` Value Object（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailBodyException.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailBody.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailBodyTests.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailBodyException.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/EmailBody.cs`
+- Test: `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailBodyTests.cs`
 
 - [ ] **Step 1: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailBodyTests.cs`:
+Create `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailBodyTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Domain.Tests.EmailMessages;
+namespace SampleGmailSmtp.Domain.Tests.EmailMessages;
 
 public class EmailBodyTests
 {
@@ -539,17 +539,17 @@ public class EmailBodyTests
 - [ ] **Step 2: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：FAIL（`EmailBody` 不存在）。
 
 - [ ] **Step 3: 寫 minimal 實作（exception）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/Exceptions/InvalidEmailBodyException.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/Exceptions/InvalidEmailBodyException.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+namespace SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
 public sealed class InvalidEmailBodyException : Exception
 {
@@ -559,12 +559,12 @@ public sealed class InvalidEmailBodyException : Exception
 
 - [ ] **Step 4: 寫 minimal 實作（EmailBody）**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailBody.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/EmailBody.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages;
+namespace SampleGmailSmtp.Domain.EmailMessages;
 
 public sealed record EmailBody
 {
@@ -585,7 +585,7 @@ public sealed record EmailBody
 - [ ] **Step 5: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：PASS（先前 10 + 新 4 = 14 tests passed）。
@@ -593,7 +593,7 @@ Expected：PASS（先前 10 + 新 4 = 14 tests passed）。
 - [ ] **Step 6: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Domain tests/GHLearning.GmailSmtpSample.Domain.Tests
+git add src/SampleGmailSmtp.Domain tests/SampleGmailSmtp.Domain.Tests
 git commit -m "🤖 feat(domain): 加入 EmailBody Value Object"
 ```
 
@@ -602,18 +602,18 @@ git commit -m "🤖 feat(domain): 加入 EmailBody Value Object"
 ## Task 5: Domain — `EmailMessage` Aggregate（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailMessage.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailMessageTests.cs`
+- Create: `src/SampleGmailSmtp.Domain/EmailMessages/EmailMessage.cs`
+- Test: `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailMessageTests.cs`
 
 - [ ] **Step 1: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Domain.Tests/EmailMessages/EmailMessageTests.cs`:
+Create `tests/SampleGmailSmtp.Domain.Tests/EmailMessages/EmailMessageTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Domain.Tests.EmailMessages;
+namespace SampleGmailSmtp.Domain.Tests.EmailMessages;
 
 public class EmailMessageTests
 {
@@ -663,17 +663,17 @@ public class EmailMessageTests
 - [ ] **Step 2: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：FAIL（`EmailMessage` 不存在）。
 
 - [ ] **Step 3: 寫 minimal 實作**
 
-Create `src/GHLearning.GmailSmtpSample.Domain/EmailMessages/EmailMessage.cs`:
+Create `src/SampleGmailSmtp.Domain/EmailMessages/EmailMessage.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Domain.EmailMessages;
+namespace SampleGmailSmtp.Domain.EmailMessages;
 
 public sealed class EmailMessage
 {
@@ -697,7 +697,7 @@ public sealed class EmailMessage
 - [ ] **Step 4: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Domain.Tests/GHLearning.GmailSmtpSample.Domain.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj
 ```
 
 Expected：PASS（先前 14 + 新 4 = 18 tests passed）。
@@ -705,7 +705,7 @@ Expected：PASS（先前 14 + 新 4 = 18 tests passed）。
 - [ ] **Step 5: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Domain tests/GHLearning.GmailSmtpSample.Domain.Tests
+git add src/SampleGmailSmtp.Domain tests/SampleGmailSmtp.Domain.Tests
 git commit -m "🤖 feat(domain): 加入 EmailMessage Aggregate"
 ```
 
@@ -714,31 +714,31 @@ git commit -m "🤖 feat(domain): 加入 EmailMessage Aggregate"
 ## Task 6: Application — `IEmailSender` Port、`SendEmailCommand` 與 Handler（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Application/Abstractions/IEmailSender.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Application/SendEmail/SendEmailCommand.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Application/SendEmail/SendEmailCommandHandler.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Application/DependencyInjection.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Application.Tests/SendEmail/SendEmailCommandHandlerTests.cs`
+- Create: `src/SampleGmailSmtp.Application/Abstractions/IEmailSender.cs`
+- Create: `src/SampleGmailSmtp.Application/SendEmail/SendEmailCommand.cs`
+- Create: `src/SampleGmailSmtp.Application/SendEmail/SendEmailCommandHandler.cs`
+- Create: `src/SampleGmailSmtp.Application/DependencyInjection.cs`
+- Test: `tests/SampleGmailSmtp.Application.Tests/SendEmail/SendEmailCommandHandlerTests.cs`
 
 - [ ] **Step 1: 為 Application 專案加入 Microsoft.Extensions.DependencyInjection.Abstractions 套件**
 
 ```powershell
-dotnet add src/GHLearning.GmailSmtpSample.Application/GHLearning.GmailSmtpSample.Application.csproj package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.0
+dotnet add src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.0
 ```
 
 - [ ] **Step 2: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Application.Tests/SendEmail/SendEmailCommandHandlerTests.cs`:
+Create `tests/SampleGmailSmtp.Application.Tests/SendEmail/SendEmailCommandHandlerTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.Abstractions;
-using GHLearning.GmailSmtpSample.Application.SendEmail;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.Application.Abstractions;
+using SampleGmailSmtp.Application.SendEmail;
+using SampleGmailSmtp.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
 using NSubstitute;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Application.Tests.SendEmail;
+namespace SampleGmailSmtp.Application.Tests.SendEmail;
 
 public class SendEmailCommandHandlerTests
 {
@@ -792,19 +792,19 @@ public class SendEmailCommandHandlerTests
 - [ ] **Step 3: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj
 ```
 
 Expected：FAIL（編譯錯：缺 `IEmailSender`、`SendEmailCommand`、`SendEmailCommandHandler`）。
 
 - [ ] **Step 4: 寫 minimal 實作（port）**
 
-Create `src/GHLearning.GmailSmtpSample.Application/Abstractions/IEmailSender.cs`:
+Create `src/SampleGmailSmtp.Application/Abstractions/IEmailSender.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
+using SampleGmailSmtp.Domain.EmailMessages;
 
-namespace GHLearning.GmailSmtpSample.Application.Abstractions;
+namespace SampleGmailSmtp.Application.Abstractions;
 
 public interface IEmailSender
 {
@@ -814,23 +814,23 @@ public interface IEmailSender
 
 - [ ] **Step 5: 寫 minimal 實作（command）**
 
-Create `src/GHLearning.GmailSmtpSample.Application/SendEmail/SendEmailCommand.cs`:
+Create `src/SampleGmailSmtp.Application/SendEmail/SendEmailCommand.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Application.SendEmail;
+namespace SampleGmailSmtp.Application.SendEmail;
 
 public sealed record SendEmailCommand(string To, string Subject, string Body);
 ```
 
 - [ ] **Step 6: 寫 minimal 實作（handler）**
 
-Create `src/GHLearning.GmailSmtpSample.Application/SendEmail/SendEmailCommandHandler.cs`:
+Create `src/SampleGmailSmtp.Application/SendEmail/SendEmailCommandHandler.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.Abstractions;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
+using SampleGmailSmtp.Application.Abstractions;
+using SampleGmailSmtp.Domain.EmailMessages;
 
-namespace GHLearning.GmailSmtpSample.Application.SendEmail;
+namespace SampleGmailSmtp.Application.SendEmail;
 
 public sealed class SendEmailCommandHandler
 {
@@ -858,13 +858,13 @@ public sealed class SendEmailCommandHandler
 
 - [ ] **Step 7: 寫 Application DI extension**
 
-Create `src/GHLearning.GmailSmtpSample.Application/DependencyInjection.cs`:
+Create `src/SampleGmailSmtp.Application/DependencyInjection.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.SendEmail;
+using SampleGmailSmtp.Application.SendEmail;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace GHLearning.GmailSmtpSample.Application;
+namespace SampleGmailSmtp.Application;
 
 public static class DependencyInjection
 {
@@ -879,7 +879,7 @@ public static class DependencyInjection
 - [ ] **Step 8: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Application.Tests/GHLearning.GmailSmtpSample.Application.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj
 ```
 
 Expected：PASS（3 tests passed）。
@@ -887,7 +887,7 @@ Expected：PASS（3 tests passed）。
 - [ ] **Step 9: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Application tests/GHLearning.GmailSmtpSample.Application.Tests
+git add src/SampleGmailSmtp.Application tests/SampleGmailSmtp.Application.Tests
 git commit -m "🤖 feat(application): 加入 SendEmail use case 與 IEmailSender port"
 ```
 
@@ -896,33 +896,33 @@ git commit -m "🤖 feat(application): 加入 SendEmail use case 與 IEmailSende
 ## Task 7: Infrastructure — `SmtpOptions` + `GoogleSmtpEmailSender`（TDD）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.Infrastructure/Email/SmtpOptions.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Infrastructure/Email/GoogleSmtpEmailSender.cs`
-- Create: `src/GHLearning.GmailSmtpSample.Infrastructure/DependencyInjection.cs`
-- Test: `tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/Email/GoogleSmtpEmailSenderTests.cs`
+- Create: `src/SampleGmailSmtp.Infrastructure/Email/SmtpOptions.cs`
+- Create: `src/SampleGmailSmtp.Infrastructure/Email/GoogleSmtpEmailSender.cs`
+- Create: `src/SampleGmailSmtp.Infrastructure/DependencyInjection.cs`
+- Test: `tests/SampleGmailSmtp.Infrastructure.Tests/Email/GoogleSmtpEmailSenderTests.cs`
 
 - [ ] **Step 1: 為 Infrastructure 專案加入 MailKit 與 Options 套件**
 
 ```powershell
-dotnet add src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj package MailKit --version 4.8.0
-dotnet add src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj package Microsoft.Extensions.Options --version 10.0.0
-dotnet add src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj package Microsoft.Extensions.Options.ConfigurationExtensions --version 10.0.0
-dotnet add src/GHLearning.GmailSmtpSample.Infrastructure/GHLearning.GmailSmtpSample.Infrastructure.csproj package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.0
+dotnet add src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj package MailKit --version 4.8.0
+dotnet add src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj package Microsoft.Extensions.Options --version 10.0.0
+dotnet add src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj package Microsoft.Extensions.Options.ConfigurationExtensions --version 10.0.0
+dotnet add src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj package Microsoft.Extensions.DependencyInjection.Abstractions --version 10.0.0
 ```
 
 - [ ] **Step 2: 為 Infrastructure.Tests 加入 MailKit（測試需引用 MimeMessage / ISmtpClient）**
 
 ```powershell
-dotnet add tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj package MailKit --version 4.8.0
-dotnet add tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj package Microsoft.Extensions.Options --version 10.0.0
+dotnet add tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj package MailKit --version 4.8.0
+dotnet add tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj package Microsoft.Extensions.Options --version 10.0.0
 ```
 
 - [ ] **Step 3: 寫 SmtpOptions（先於測試引用）**
 
-Create `src/GHLearning.GmailSmtpSample.Infrastructure/Email/SmtpOptions.cs`:
+Create `src/SampleGmailSmtp.Infrastructure/Email/SmtpOptions.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.Infrastructure.Email;
+namespace SampleGmailSmtp.Infrastructure.Email;
 
 public sealed class SmtpOptions
 {
@@ -941,11 +941,11 @@ public sealed class SmtpOptions
 
 - [ ] **Step 4: 撰寫紅燈測試**
 
-Create `tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/Email/GoogleSmtpEmailSenderTests.cs`:
+Create `tests/SampleGmailSmtp.Infrastructure.Tests/Email/GoogleSmtpEmailSenderTests.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
-using GHLearning.GmailSmtpSample.Infrastructure.Email;
+using SampleGmailSmtp.Domain.EmailMessages;
+using SampleGmailSmtp.Infrastructure.Email;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
@@ -953,7 +953,7 @@ using MimeKit;
 using NSubstitute;
 using Xunit;
 
-namespace GHLearning.GmailSmtpSample.Infrastructure.Tests.Email;
+namespace SampleGmailSmtp.Infrastructure.Tests.Email;
 
 public class GoogleSmtpEmailSenderTests
 {
@@ -1080,24 +1080,24 @@ public class GoogleSmtpEmailSenderTests
 - [ ] **Step 5: 跑紅燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj
 ```
 
 Expected：FAIL（`GoogleSmtpEmailSender` 不存在）。
 
 - [ ] **Step 6: 寫 minimal 實作**
 
-Create `src/GHLearning.GmailSmtpSample.Infrastructure/Email/GoogleSmtpEmailSender.cs`:
+Create `src/SampleGmailSmtp.Infrastructure/Email/GoogleSmtpEmailSender.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.Abstractions;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages;
+using SampleGmailSmtp.Application.Abstractions;
+using SampleGmailSmtp.Domain.EmailMessages;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
 using MimeKit;
 
-namespace GHLearning.GmailSmtpSample.Infrastructure.Email;
+namespace SampleGmailSmtp.Infrastructure.Email;
 
 public sealed class GoogleSmtpEmailSender : IEmailSender
 {
@@ -1152,16 +1152,16 @@ public sealed class GoogleSmtpEmailSender : IEmailSender
 
 - [ ] **Step 7: 寫 Infrastructure DI extension**
 
-Create `src/GHLearning.GmailSmtpSample.Infrastructure/DependencyInjection.cs`:
+Create `src/SampleGmailSmtp.Infrastructure/DependencyInjection.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.Abstractions;
-using GHLearning.GmailSmtpSample.Infrastructure.Email;
+using SampleGmailSmtp.Application.Abstractions;
+using SampleGmailSmtp.Infrastructure.Email;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace GHLearning.GmailSmtpSample.Infrastructure;
+namespace SampleGmailSmtp.Infrastructure;
 
 public static class DependencyInjection
 {
@@ -1180,7 +1180,7 @@ public static class DependencyInjection
 - [ ] **Step 8: 跑綠燈**
 
 ```powershell
-dotnet test tests/GHLearning.GmailSmtpSample.Infrastructure.Tests/GHLearning.GmailSmtpSample.Infrastructure.Tests.csproj
+dotnet test tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj
 ```
 
 Expected：PASS（5 tests passed）。
@@ -1188,7 +1188,7 @@ Expected：PASS（5 tests passed）。
 - [ ] **Step 9: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.Infrastructure tests/GHLearning.GmailSmtpSample.Infrastructure.Tests
+git add src/SampleGmailSmtp.Infrastructure tests/SampleGmailSmtp.Infrastructure.Tests
 git commit -m "🤖 feat(infrastructure): 加入 GoogleSmtpEmailSender 與 SmtpOptions"
 ```
 
@@ -1197,25 +1197,25 @@ git commit -m "🤖 feat(infrastructure): 加入 GoogleSmtpEmailSender 與 SmtpO
 ## Task 8: WebApi — Contracts（Request / Response DTO）
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.WebApi/Contracts/SendEmailRequest.cs`
-- Create: `src/GHLearning.GmailSmtpSample.WebApi/Contracts/SendEmailResponse.cs`
+- Create: `src/SampleGmailSmtp.WebApi/Contracts/SendEmailRequest.cs`
+- Create: `src/SampleGmailSmtp.WebApi/Contracts/SendEmailResponse.cs`
 
 - [ ] **Step 1: 寫 SendEmailRequest**
 
-Create `src/GHLearning.GmailSmtpSample.WebApi/Contracts/SendEmailRequest.cs`:
+Create `src/SampleGmailSmtp.WebApi/Contracts/SendEmailRequest.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.WebApi.Contracts;
+namespace SampleGmailSmtp.WebApi.Contracts;
 
 public sealed record SendEmailRequest(string To, string Subject, string Body);
 ```
 
 - [ ] **Step 2: 寫 SendEmailResponse**
 
-Create `src/GHLearning.GmailSmtpSample.WebApi/Contracts/SendEmailResponse.cs`:
+Create `src/SampleGmailSmtp.WebApi/Contracts/SendEmailResponse.cs`:
 
 ```csharp
-namespace GHLearning.GmailSmtpSample.WebApi.Contracts;
+namespace SampleGmailSmtp.WebApi.Contracts;
 
 public sealed record SendEmailResponse(bool Success, string? Error);
 ```
@@ -1223,7 +1223,7 @@ public sealed record SendEmailResponse(bool Success, string? Error);
 - [ ] **Step 3: 驗證可 build**
 
 ```powershell
-dotnet build src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj
+dotnet build src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj
 ```
 
 Expected：`Build succeeded`，0 errors、0 warnings。
@@ -1231,7 +1231,7 @@ Expected：`Build succeeded`，0 errors、0 warnings。
 - [ ] **Step 4: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.WebApi/Contracts
+git add src/SampleGmailSmtp.WebApi/Contracts
 git commit -m "🤖 feat(api): 加入 SendEmail 請求與回應 DTO"
 ```
 
@@ -1240,18 +1240,18 @@ git commit -m "🤖 feat(api): 加入 SendEmail 請求與回應 DTO"
 ## Task 9: WebApi — Minimal API Endpoint
 
 **Files:**
-- Create: `src/GHLearning.GmailSmtpSample.WebApi/Endpoints/EmailEndpoints.cs`
+- Create: `src/SampleGmailSmtp.WebApi/Endpoints/EmailEndpoints.cs`
 
 - [ ] **Step 1: 寫 EmailEndpoints extension**
 
-Create `src/GHLearning.GmailSmtpSample.WebApi/Endpoints/EmailEndpoints.cs`:
+Create `src/SampleGmailSmtp.WebApi/Endpoints/EmailEndpoints.cs`:
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application.SendEmail;
-using GHLearning.GmailSmtpSample.Domain.EmailMessages.Exceptions;
-using GHLearning.GmailSmtpSample.WebApi.Contracts;
+using SampleGmailSmtp.Application.SendEmail;
+using SampleGmailSmtp.Domain.EmailMessages.Exceptions;
+using SampleGmailSmtp.WebApi.Contracts;
 
-namespace GHLearning.GmailSmtpSample.WebApi.Endpoints;
+namespace SampleGmailSmtp.WebApi.Endpoints;
 
 public static class EmailEndpoints
 {
@@ -1297,7 +1297,7 @@ public static class EmailEndpoints
 - [ ] **Step 2: 驗證可 build**
 
 ```powershell
-dotnet build src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj
+dotnet build src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj
 ```
 
 Expected：`Build succeeded`，0 errors、0 warnings。
@@ -1305,7 +1305,7 @@ Expected：`Build succeeded`，0 errors、0 warnings。
 - [ ] **Step 3: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.WebApi/Endpoints
+git add src/SampleGmailSmtp.WebApi/Endpoints
 git commit -m "🤖 feat(api): 加入 POST /api/emails Minimal API endpoint"
 ```
 
@@ -1314,24 +1314,24 @@ git commit -m "🤖 feat(api): 加入 POST /api/emails Minimal API endpoint"
 ## Task 10: WebApi — Program.cs、appsettings.json 與 DI 組裝
 
 **Files:**
-- Modify: `src/GHLearning.GmailSmtpSample.WebApi/Program.cs`
-- Modify: `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json`
-- Create: `src/GHLearning.GmailSmtpSample.WebApi/appsettings.Development.json`
+- Modify: `src/SampleGmailSmtp.WebApi/Program.cs`
+- Modify: `src/SampleGmailSmtp.WebApi/appsettings.json`
+- Create: `src/SampleGmailSmtp.WebApi/appsettings.Development.json`
 
 - [ ] **Step 1: 為 WebApi 專案加入 OpenAPI 套件**
 
 ```powershell
-dotnet add src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj package Microsoft.AspNetCore.OpenApi --version 10.0.0
+dotnet add src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj package Microsoft.AspNetCore.OpenApi --version 10.0.0
 ```
 
 - [ ] **Step 2: 覆寫 Program.cs**
 
-Modify `src/GHLearning.GmailSmtpSample.WebApi/Program.cs`（template 預設只有 hello world，整檔替換）：
+Modify `src/SampleGmailSmtp.WebApi/Program.cs`（template 預設只有 hello world，整檔替換）：
 
 ```csharp
-using GHLearning.GmailSmtpSample.Application;
-using GHLearning.GmailSmtpSample.Infrastructure;
-using GHLearning.GmailSmtpSample.WebApi.Endpoints;
+using SampleGmailSmtp.Application;
+using SampleGmailSmtp.Infrastructure;
+using SampleGmailSmtp.WebApi.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -1354,7 +1354,7 @@ app.Run();
 
 - [ ] **Step 3: 覆寫 appsettings.json（**不要**在此填真實密碼，僅留結構）**
 
-Modify `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json`：
+Modify `src/SampleGmailSmtp.WebApi/appsettings.json`：
 
 ```json
 {
@@ -1380,7 +1380,7 @@ Modify `src/GHLearning.GmailSmtpSample.WebApi/appsettings.json`：
 
 - [ ] **Step 4: 建立 appsettings.Development.json（**會被 .gitignore 排除**，本機填真實 Gmail App Password）**
 
-Create `src/GHLearning.GmailSmtpSample.WebApi/appsettings.Development.json`：
+Create `src/SampleGmailSmtp.WebApi/appsettings.Development.json`：
 
 ```json
 {
@@ -1398,8 +1398,8 @@ Create `src/GHLearning.GmailSmtpSample.WebApi/appsettings.Development.json`：
 - [ ] **Step 5: 驗證 WebApi 可 build 且 solution 全綠**
 
 ```powershell
-dotnet build GHLearning.GmailSmtpSample.sln
-dotnet test GHLearning.GmailSmtpSample.sln
+dotnet build SampleGmailSmtp.sln
+dotnet test SampleGmailSmtp.sln
 ```
 
 Expected：`Build succeeded` + 全部測試通過（Domain 18 + Application 3 + Infrastructure 5 = 26 tests）。
@@ -1407,7 +1407,7 @@ Expected：`Build succeeded` + 全部測試通過（Domain 18 + Application 3 + 
 - [ ] **Step 6: Commit**
 
 ```powershell
-git add src/GHLearning.GmailSmtpSample.WebApi/Program.cs src/GHLearning.GmailSmtpSample.WebApi/appsettings.json src/GHLearning.GmailSmtpSample.WebApi/appsettings.Development.json src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj
+git add src/SampleGmailSmtp.WebApi/Program.cs src/SampleGmailSmtp.WebApi/appsettings.json src/SampleGmailSmtp.WebApi/appsettings.Development.json src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj
 git commit -m "🤖 feat(api): 組裝 Program.cs DI 與 SMTP 設定"
 ```
 
@@ -1421,12 +1421,12 @@ git commit -m "🤖 feat(api): 組裝 Program.cs DI 與 SMTP 設定"
 
 - [ ] **Step 1: 確認 `appsettings.Development.json` 已填入有效 Gmail App Password**
 
-開啟 `src/GHLearning.GmailSmtpSample.WebApi/appsettings.Development.json` 確認 `Username`、`Password`、`FromAddress` 都已填，且 `Password` 是 16 碼 App Password（無空白）。
+開啟 `src/SampleGmailSmtp.WebApi/appsettings.Development.json` 確認 `Username`、`Password`、`FromAddress` 都已填，且 `Password` 是 16 碼 App Password（無空白）。
 
 - [ ] **Step 2: 啟動 WebApi**
 
 ```powershell
-dotnet run --project src/GHLearning.GmailSmtpSample.WebApi/GHLearning.GmailSmtpSample.WebApi.csproj
+dotnet run --project src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj
 ```
 
 Expected：console 出現 `Now listening on: http://localhost:5xxx`（記下 port，假設為 5000）。
@@ -1436,8 +1436,8 @@ Expected：console 出現 `Now listening on: http://localhost:5xxx`（記下 por
 ```powershell
 $body = @{
   to      = "your-test-recipient@example.com"
-  subject = "GHLearning.GmailSmtpSample Smoke Test"
-  body    = "Hello from GHLearning.GmailSmtpSample!"
+  subject = "SampleGmailSmtp Smoke Test"
+  body    = "Hello from SampleGmailSmtp!"
 } | ConvertTo-Json
 
 Invoke-RestMethod -Method Post `
@@ -1470,7 +1470,7 @@ Expected：`BadRequest` + JSON body 含 `success=false, error="'not-an-email' is
 - [ ] **Step 6: 跑全測試最後一次確認**
 
 ```powershell
-dotnet test GHLearning.GmailSmtpSample.sln
+dotnet test SampleGmailSmtp.sln
 ```
 
 Expected：全綠（26 tests passed）。

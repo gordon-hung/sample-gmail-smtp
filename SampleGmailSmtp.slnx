@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SampleGmailSmtp.Application/SampleGmailSmtp.Application.csproj" />
+    <Project Path="src/SampleGmailSmtp.Domain/SampleGmailSmtp.Domain.csproj" />
+    <Project Path="src/SampleGmailSmtp.Infrastructure/SampleGmailSmtp.Infrastructure.csproj" />
+    <Project Path="src/SampleGmailSmtp.WebApi/SampleGmailSmtp.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SampleGmailSmtp.Application.Tests/SampleGmailSmtp.Application.Tests.csproj" />
+    <Project Path="tests/SampleGmailSmtp.Domain.Tests/SampleGmailSmtp.Domain.Tests.csproj" />
+    <Project Path="tests/SampleGmailSmtp.Infrastructure.Tests/SampleGmailSmtp.Infrastructure.Tests.csproj" />
+    <Project Path="tests/SampleGmailSmtp.WebApi.Tests/SampleGmailSmtp.WebApi.Tests.csproj" />
+  </Folder>
+</Solution>
