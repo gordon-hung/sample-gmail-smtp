@@ -1,6 +1,6 @@
 # sample-gmail-smtp
 
-[![.NET](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-gmail-smtp) [![codecov](https://codecov.io/gh/gordon-hung/sample-gmail-smtp/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-gmail-smtp)
+[![.NET](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-gmail-smtp/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-gmail-smtp) [![codecov](https://codecov.io/gh/gordon-hung/sample-gmail-smtp/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-gmail-smtp)
 
 [English](README.md) | **繁體中文**
 
