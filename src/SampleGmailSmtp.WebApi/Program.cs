@@ -22,4 +22,4 @@ if (app.Environment.IsDevelopment())
 
 app.MapEmailEndpoints();
 
-app.Run();
+await app.RunAsync().ConfigureAwait(false);
