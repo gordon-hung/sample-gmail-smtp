@@ -23,6 +23,3 @@ if (app.Environment.IsDevelopment())
 app.MapEmailEndpoints();
 
 app.Run();
-
-// 讓整合測試（WebApplicationFactory<Program>）可引用此進入點
-public partial class Program;
